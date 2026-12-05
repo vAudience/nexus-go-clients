@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreatePrompt**](PromptsAPI.md#CreatePrompt) | **Post** /v1/organizations/{org_id}/prompts | Create a new prompt
 [**DeletePrompt**](PromptsAPI.md#DeletePrompt) | **Delete** /v1/organizations/{org_id}/prompts/{prompt_id} | Delete a prompt
 [**DuplicatePrompt**](PromptsAPI.md#DuplicatePrompt) | **Post** /v1/organizations/{org_id}/prompts/{prompt_id}/duplicate | Duplicate Prompt
+[**ExportFilteredPrompts**](PromptsAPI.md#ExportFilteredPrompts) | **Get** /v1/organizations/{org_id}/prompts/export-filtered | Export the filtered prompts as CSV
 [**ExportPrompts**](PromptsAPI.md#ExportPrompts) | **Get** /v1/organizations/{org_id}/prompts/export | Export prompts as CSV
 [**GetPrompt**](PromptsAPI.md#GetPrompt) | **Get** /v1/organizations/{org_id}/prompts/{prompt_id} | Get a specific prompt
 [**ListPrompts**](PromptsAPI.md#ListPrompts) | **Get** /v1/organizations/{org_id}/prompts | List prompts
@@ -225,6 +226,90 @@ No authorization required
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ExportFilteredPrompts
+
+> *os.File ExportFilteredPrompts(ctx, orgId).OwnerId(ownerId).Tags(tags).SystemTags(systemTags).Q(q).Visibility(visibility).SortBy(sortBy).SortOrder(sortOrder).Execute()
+
+Export the filtered prompts as CSV
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/vaudience/nexus-go-clients/aigentchat"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID to filter by
+	ownerId := "ownerId_example" // string | Owner ID to filter by (optional)
+	tags := []string{"Inner_example"} // []string | Tags to filter by (comma separated) (optional)
+	systemTags := []string{"Inner_example"} // []string | System tags to filter by (comma separated) (optional)
+	q := "q_example" // string | Search term for title, description or tags (optional)
+	visibility := "visibility_example" // string | Filter prompts by access visibility (public, private, organization) (optional)
+	sortBy := "sortBy_example" // string | Field to sort by (title, createdat, updatedat) (optional) (default to "\"title\"")
+	sortOrder := "sortOrder_example" // string | Sort order (asc or desc) (optional) (default to "\"asc\"")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PromptsAPI.ExportFilteredPrompts(context.Background(), orgId).OwnerId(ownerId).Tags(tags).SystemTags(systemTags).Q(q).Visibility(visibility).SortBy(sortBy).SortOrder(sortOrder).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PromptsAPI.ExportFilteredPrompts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportFilteredPrompts`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `PromptsAPI.ExportFilteredPrompts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID to filter by | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExportFilteredPromptsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **ownerId** | **string** | Owner ID to filter by | 
+ **tags** | **[]string** | Tags to filter by (comma separated) | 
+ **systemTags** | **[]string** | System tags to filter by (comma separated) | 
+ **q** | **string** | Search term for title, description or tags | 
+ **visibility** | **string** | Filter prompts by access visibility (public, private, organization) | 
+ **sortBy** | **string** | Field to sort by (title, createdat, updatedat) | [default to &quot;\&quot;title\&quot;&quot;]
+ **sortOrder** | **string** | Sort order (asc or desc) | [default to &quot;\&quot;asc\&quot;&quot;]
+
+### Return type
+
+[***os.File**](*os.File.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

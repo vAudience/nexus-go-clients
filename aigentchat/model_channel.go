@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.50.0
+API version: 0.54.0
 Contact: contact@vaudience.ai
 */
 
