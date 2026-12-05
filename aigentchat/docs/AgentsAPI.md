@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**CreateAgent**](AgentsAPI.md#CreateAgent) | **Post** /v1/organizations/{org_id}/agents | Create a new agent
 [**DeleteAgent**](AgentsAPI.md#DeleteAgent) | **Delete** /v1/organizations/{org_id}/agents/{id} | Delete an agent
 [**ExportAgents**](AgentsAPI.md#ExportAgents) | **Get** /v1/organizations/{org_id}/agents/export | Export agents as CSV
+[**ExportFilteredAgents**](AgentsAPI.md#ExportFilteredAgents) | **Get** /v1/organizations/{org_id}/agents/export-filtered | Export the filtered agents as CSV
 [**GetAgent**](AgentsAPI.md#GetAgent) | **Get** /v1/organizations/{org_id}/agents/{id} | Get an agent
 [**ListAgents**](AgentsAPI.md#ListAgents) | **Get** /v1/organizations/{org_id}/agents | List agents
 [**RemoveAssignedTool**](AgentsAPI.md#RemoveAssignedTool) | **Patch** /v1/organizations/{org_id}/agents/{id}/remove-tool/{tool_id} | Remove an assigned tool from an agent
@@ -371,6 +372,100 @@ Name | Type | Description  | Notes
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/csv
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ExportFilteredAgents
+
+> *os.File ExportFilteredAgents(ctx, orgId).ModelIds(modelIds).Tags(tags).SystemTags(systemTags).Q(q).Action(action).Location(location).Types(types).AddPredefinedAgents(addPredefinedAgents).AdminMode(adminMode).Visibility(visibility).SortBy(sortBy).SortOrder(sortOrder).Execute()
+
+Export the filtered agents as CSV
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/vaudience/nexus-go-clients/aigentchat"
+)
+
+func main() {
+	orgId := "orgId_example" // string | organization ID
+	modelIds := []string{"Inner_example"} // []string | Model ID to filter by (comma separated) (optional)
+	tags := []string{"Inner_example"} // []string | Tags to filter by (comma separated) (optional)
+	systemTags := []string{"Inner_example"} // []string | System tags to filter by (comma separated) (optional)
+	q := "q_example" // string | Search term for name, description or tags (optional)
+	action := "action_example" // string | Filter agents by model action (chat, image, etc.) (optional)
+	location := "location_example" // string | Filter agents by the model hosting location (europe, usa, etc.). If this violates the organization's allowed hosting locations, the parameter will be ignored. (optional)
+	types := []string{"Types_example"} // []string | Filter agents by types (basic, background, service - comma separated) (optional)
+	addPredefinedAgents := true // bool | Include default agents to the list of org owned agents (optional)
+	adminMode := true // bool | Admin mode to bypass certain permission checks (optional)
+	visibility := "visibility_example" // string | Filter agents by access visibility (public, private, organization) (optional)
+	sortBy := "sortBy_example" // string | Field to sort by (name, createdat, updatedat) (optional) (default to "\"name\"")
+	sortOrder := "sortOrder_example" // string | Sort order (asc or desc) (optional) (default to "\"asc\"")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ExportFilteredAgents(context.Background(), orgId).ModelIds(modelIds).Tags(tags).SystemTags(systemTags).Q(q).Action(action).Location(location).Types(types).AddPredefinedAgents(addPredefinedAgents).AdminMode(adminMode).Visibility(visibility).SortBy(sortBy).SortOrder(sortOrder).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ExportFilteredAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportFilteredAgents`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ExportFilteredAgents`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | organization ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExportFilteredAgentsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **modelIds** | **[]string** | Model ID to filter by (comma separated) | 
+ **tags** | **[]string** | Tags to filter by (comma separated) | 
+ **systemTags** | **[]string** | System tags to filter by (comma separated) | 
+ **q** | **string** | Search term for name, description or tags | 
+ **action** | **string** | Filter agents by model action (chat, image, etc.) | 
+ **location** | **string** | Filter agents by the model hosting location (europe, usa, etc.). If this violates the organization&#39;s allowed hosting locations, the parameter will be ignored. | 
+ **types** | **[]string** | Filter agents by types (basic, background, service - comma separated) | 
+ **addPredefinedAgents** | **bool** | Include default agents to the list of org owned agents | 
+ **adminMode** | **bool** | Admin mode to bypass certain permission checks | 
+ **visibility** | **string** | Filter agents by access visibility (public, private, organization) | 
+ **sortBy** | **string** | Field to sort by (name, createdat, updatedat) | [default to &quot;\&quot;name\&quot;&quot;]
+ **sortOrder** | **string** | Sort order (asc or desc) | [default to &quot;\&quot;asc\&quot;&quot;]
+
+### Return type
+
+[***os.File**](*os.File.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
 
 ### HTTP request headers
 

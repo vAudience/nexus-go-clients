@@ -10,7 +10,7 @@ info:
     url: https://www.vaudience.ai
   termsOfService: https://www.vaudience.ai/terms-of-use/
   title: vAudience AIgentChat API
-  version: 0.50.0
+  version: 0.54.0
 servers:
 - url: https://aigentchat.dev.ai.vaud.one/
 tags:
@@ -409,6 +409,152 @@ paths:
       security:
       - ApiKeyAuth: []
       summary: Export agents as CSV
+      tags:
+      - Agents
+  /v1/organizations/{org_id}/agents/export-filtered:
+    get:
+      description: "Download a CSV file with every agent the list returns for the\
+        \ given filters, across all pages and in the list's order. Each row carries\
+        \ the agent's configuration and references (model, tools, files, collections)\
+        \ needed to recreate it. Only agents the user can read are included, and fields\
+        \ the user can't read are empty."
+      operationId: ExportFilteredAgents
+      parameters:
+      - description: organization ID
+        in: path
+        name: org_id
+        required: true
+        schema:
+          type: string
+      - description: Model ID to filter by (comma separated)
+        explode: false
+        in: query
+        name: model_ids
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: Tags to filter by (comma separated)
+        explode: false
+        in: query
+        name: tags
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: System tags to filter by (comma separated)
+        explode: false
+        in: query
+        name: system_tags
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: "Search term for name, description or tags"
+        in: query
+        name: q
+        schema:
+          type: string
+      - description: "Filter agents by model action (chat, image, etc.)"
+        in: query
+        name: action
+        schema:
+          enum:
+          - chat
+          - embedding
+          - image
+          - transcribe
+          type: string
+      - description: "Filter agents by the model hosting location (europe, usa, etc.).\
+          \ If this violates the organization's allowed hosting locations, the parameter\
+          \ will be ignored."
+        in: query
+        name: location
+        schema:
+          enum:
+          - ""
+          - any
+          - europe
+          - uk
+          - usa
+          type: string
+      - description: "Filter agents by types (basic, background, service - comma separated)"
+        explode: false
+        in: query
+        name: types
+        schema:
+          items:
+            enum:
+            - ""
+            - basic
+            - background
+            - service
+            type: string
+          type: array
+        style: form
+      - description: Include default agents to the list of org owned agents
+        in: query
+        name: add_predefined_agents
+        schema:
+          type: boolean
+      - description: Admin mode to bypass certain permission checks
+        in: query
+        name: admin_mode
+        schema:
+          type: boolean
+      - description: "Filter agents by access visibility (public, private, organization)"
+        in: query
+        name: visibility
+        schema:
+          enum:
+          - private
+          - public
+          - organization
+          type: string
+      - description: "Field to sort by (name, createdat, updatedat)"
+        in: query
+        name: sort_by
+        schema:
+          default: '"name"'
+          type: string
+      - description: Sort order (asc or desc)
+        in: query
+        name: sort_order
+        schema:
+          default: '"asc"'
+          type: string
+      responses:
+        "200":
+          content:
+            text/csv:
+              schema:
+                format: binary
+                type: string
+          description: OK
+        "401":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Unauthorized
+        "403":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Forbidden
+        "500":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Internal Server Error
+      security:
+      - ApiKey: []
+      summary: Export the filtered agents as CSV
       tags:
       - Agents
   /v1/organizations/{org_id}/agents/{id}:
@@ -4137,6 +4283,100 @@ paths:
       security:
       - ApiKeyAuth: []
       summary: Export prompts as CSV
+      tags:
+      - Prompts
+  /v1/organizations/{org_id}/prompts/export-filtered:
+    get:
+      description: "Download a CSV file with every prompt the list returns for the\
+        \ given filters, across all pages and in the list's order. Each row carries\
+        \ the latest version and all fields needed to recreate the prompt. Only prompts\
+        \ the user can read are included."
+      operationId: ExportFilteredPrompts
+      parameters:
+      - description: Organization ID to filter by
+        in: path
+        name: org_id
+        required: true
+        schema:
+          type: string
+      - description: Owner ID to filter by
+        in: query
+        name: owner_id
+        schema:
+          type: string
+      - description: Tags to filter by (comma separated)
+        explode: false
+        in: query
+        name: tags
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: System tags to filter by (comma separated)
+        explode: false
+        in: query
+        name: system_tags
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: "Search term for title, description or tags"
+        in: query
+        name: q
+        schema:
+          type: string
+      - description: "Filter prompts by access visibility (public, private, organization)"
+        in: query
+        name: visibility
+        schema:
+          enum:
+          - private
+          - public
+          - organization
+          type: string
+      - description: "Field to sort by (title, createdat, updatedat)"
+        in: query
+        name: sort_by
+        schema:
+          default: '"title"'
+          type: string
+      - description: Sort order (asc or desc)
+        in: query
+        name: sort_order
+        schema:
+          default: '"asc"'
+          type: string
+      responses:
+        "200":
+          content:
+            text/csv:
+              schema:
+                format: binary
+                type: string
+          description: OK
+        "401":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Unauthorized
+        "403":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Forbidden
+        "500":
+          content:
+            text/csv:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: Internal Server Error
+      security:
+      - ApiKey: []
+      summary: Export the filtered prompts as CSV
       tags:
       - Prompts
   /v1/organizations/{org_id}/prompts/render:

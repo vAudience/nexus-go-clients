@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.50.0
+API version: 0.54.0
 Contact: contact@vaudience.ai
 */
 
@@ -18,6 +18,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
@@ -486,6 +487,233 @@ func (a *PromptsAPIService) DuplicatePromptExecute(r ApiDuplicatePromptRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiExportFilteredPromptsRequest struct {
+	ctx context.Context
+	ApiService *PromptsAPIService
+	orgId string
+	ownerId *string
+	tags *[]string
+	systemTags *[]string
+	q *string
+	visibility *string
+	sortBy *string
+	sortOrder *string
+}
+
+// Owner ID to filter by
+func (r ApiExportFilteredPromptsRequest) OwnerId(ownerId string) ApiExportFilteredPromptsRequest {
+	r.ownerId = &ownerId
+	return r
+}
+
+// Tags to filter by (comma separated)
+func (r ApiExportFilteredPromptsRequest) Tags(tags []string) ApiExportFilteredPromptsRequest {
+	r.tags = &tags
+	return r
+}
+
+// System tags to filter by (comma separated)
+func (r ApiExportFilteredPromptsRequest) SystemTags(systemTags []string) ApiExportFilteredPromptsRequest {
+	r.systemTags = &systemTags
+	return r
+}
+
+// Search term for title, description or tags
+func (r ApiExportFilteredPromptsRequest) Q(q string) ApiExportFilteredPromptsRequest {
+	r.q = &q
+	return r
+}
+
+// Filter prompts by access visibility (public, private, organization)
+func (r ApiExportFilteredPromptsRequest) Visibility(visibility string) ApiExportFilteredPromptsRequest {
+	r.visibility = &visibility
+	return r
+}
+
+// Field to sort by (title, createdat, updatedat)
+func (r ApiExportFilteredPromptsRequest) SortBy(sortBy string) ApiExportFilteredPromptsRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort order (asc or desc)
+func (r ApiExportFilteredPromptsRequest) SortOrder(sortOrder string) ApiExportFilteredPromptsRequest {
+	r.sortOrder = &sortOrder
+	return r
+}
+
+func (r ApiExportFilteredPromptsRequest) Execute() (*os.File, *http.Response, error) {
+	return r.ApiService.ExportFilteredPromptsExecute(r)
+}
+
+/*
+ExportFilteredPrompts Export the filtered prompts as CSV
+
+Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the latest version and all fields needed to recreate the prompt. Only prompts the user can read are included.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID to filter by
+ @return ApiExportFilteredPromptsRequest
+*/
+func (a *PromptsAPIService) ExportFilteredPrompts(ctx context.Context, orgId string) ApiExportFilteredPromptsRequest {
+	return ApiExportFilteredPromptsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return *os.File
+func (a *PromptsAPIService) ExportFilteredPromptsExecute(r ApiExportFilteredPromptsRequest) (*os.File, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *os.File
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PromptsAPIService.ExportFilteredPrompts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/organizations/{org_id}/prompts/export-filtered"
+	localVarPath = strings.Replace(localVarPath, "{"+"org_id"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.ownerId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "owner_id", r.ownerId, "", "")
+	}
+	if r.tags != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "tags", r.tags, "form", "csv")
+	}
+	if r.systemTags != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "system_tags", r.systemTags, "form", "csv")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "", "")
+	}
+	if r.visibility != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "visibility", r.visibility, "", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_by", r.sortBy, "", "")
+	} else {
+		var defaultValue string = "\"title\""
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_by", defaultValue, "", "")
+		r.sortBy = &defaultValue
+	}
+	if r.sortOrder != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_order", r.sortOrder, "", "")
+	} else {
+		var defaultValue string = "\"asc\""
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_order", defaultValue, "", "")
+		r.sortOrder = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"text/csv"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKey"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-api-key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v ApiError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
