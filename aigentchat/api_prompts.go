@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.54.0
+API version: 0.55.0
 Contact: contact@vaudience.ai
 */
 
@@ -584,7 +584,7 @@ func (r ApiExportFilteredPromptsRequest) Execute() (*os.File, *http.Response, er
 /*
 ExportFilteredPrompts Export the filtered prompts as CSV
 
-Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the latest version and all fields needed to recreate the prompt. Only prompts the user can read are included.
+Download a CSV file with every prompt the list returns for the given filters, across all pages and in the list's order. Each row carries the columns the nexus2 import reads, including the latest version's content. Only prompts the user can read are included.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID to filter by
@@ -812,6 +812,20 @@ func (a *PromptsAPIService) ExportPromptsExecute(r ApiExportPromptsRequest) (*ht
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKey"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-api-key"] = key
+			}
+		}
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

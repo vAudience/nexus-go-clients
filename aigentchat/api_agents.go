@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.54.0
+API version: 0.55.0
 Contact: contact@vaudience.ai
 */
 
@@ -805,6 +805,20 @@ func (a *AgentsAPIService) ExportAgentsExecute(r ApiExportAgentsRequest) (*http.
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKey"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-api-key"] = key
+			}
+		}
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -962,7 +976,7 @@ func (r ApiExportFilteredAgentsRequest) Execute() (*os.File, *http.Response, err
 /*
 ExportFilteredAgents Export the filtered agents as CSV
 
-Download a CSV file with every agent the list returns for the given filters, across all pages and in the list's order. Each row carries the agent's configuration and references (model, tools, files, collections) needed to recreate it. Only agents the user can read are included, and fields the user can't read are empty.
+Download a CSV file with every agent the list returns for the given filters, across all pages and in the list's order. Each row carries the agent's configuration and references (model, tools, files, collections) in the columns the nexus2 import reads. Only agents the user can read are included, and fields the user can't read are empty.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId organization ID

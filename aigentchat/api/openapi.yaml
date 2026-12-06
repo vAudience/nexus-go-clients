@@ -10,7 +10,7 @@ info:
     url: https://www.vaudience.ai
   termsOfService: https://www.vaudience.ai/terms-of-use/
   title: vAudience AIgentChat API
-  version: 0.54.0
+  version: 0.55.0
 servers:
 - url: https://aigentchat.dev.ai.vaud.one/
 tags:
@@ -407,7 +407,7 @@ paths:
                 $ref: "#/components/schemas/ApiError"
           description: Internal Server Error
       security:
-      - ApiKeyAuth: []
+      - ApiKey: []
       summary: Export agents as CSV
       tags:
       - Agents
@@ -416,8 +416,8 @@ paths:
       description: "Download a CSV file with every agent the list returns for the\
         \ given filters, across all pages and in the list's order. Each row carries\
         \ the agent's configuration and references (model, tools, files, collections)\
-        \ needed to recreate it. Only agents the user can read are included, and fields\
-        \ the user can't read are empty."
+        \ in the columns the nexus2 import reads. Only agents the user can read are\
+        \ included, and fields the user can't read are empty."
       operationId: ExportFilteredAgents
       parameters:
       - description: organization ID
@@ -4281,7 +4281,7 @@ paths:
                 $ref: "#/components/schemas/ApiError"
           description: Internal Server Error
       security:
-      - ApiKeyAuth: []
+      - ApiKey: []
       summary: Export prompts as CSV
       tags:
       - Prompts
@@ -4289,8 +4289,8 @@ paths:
     get:
       description: "Download a CSV file with every prompt the list returns for the\
         \ given filters, across all pages and in the list's order. Each row carries\
-        \ the latest version and all fields needed to recreate the prompt. Only prompts\
-        \ the user can read are included."
+        \ the columns the nexus2 import reads, including the latest version's content.\
+        \ Only prompts the user can read are included."
       operationId: ExportFilteredPrompts
       parameters:
       - description: Organization ID to filter by
