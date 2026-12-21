@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CacheWriteCostPerUnitInEuro** | Pointer to **float64** |  | [optional] 
+**CachedInputCostPerUnitInEuro** | Pointer to **float64** | CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on every ExecutionUsageCost, so messages and execution logs never carry them. | [optional] 
 **CostPerUnitInEuro** | Pointer to **float64** |  | [optional] 
 **CostUnit** | Pointer to [**AIModelCostUnit**](AIModelCostUnit.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
@@ -29,6 +31,56 @@ will change when the set of required properties is changed
 NewExecutionUsageCostWithDefaults instantiates a new ExecutionUsageCost object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCacheWriteCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) GetCacheWriteCostPerUnitInEuro() float64`
+
+GetCacheWriteCostPerUnitInEuro returns the CacheWriteCostPerUnitInEuro field if non-nil, zero value otherwise.
+
+### GetCacheWriteCostPerUnitInEuroOk
+
+`func (o *ExecutionUsageCost) GetCacheWriteCostPerUnitInEuroOk() (*float64, bool)`
+
+GetCacheWriteCostPerUnitInEuroOk returns a tuple with the CacheWriteCostPerUnitInEuro field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCacheWriteCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) SetCacheWriteCostPerUnitInEuro(v float64)`
+
+SetCacheWriteCostPerUnitInEuro sets CacheWriteCostPerUnitInEuro field to given value.
+
+### HasCacheWriteCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) HasCacheWriteCostPerUnitInEuro() bool`
+
+HasCacheWriteCostPerUnitInEuro returns a boolean if a field has been set.
+
+### GetCachedInputCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) GetCachedInputCostPerUnitInEuro() float64`
+
+GetCachedInputCostPerUnitInEuro returns the CachedInputCostPerUnitInEuro field if non-nil, zero value otherwise.
+
+### GetCachedInputCostPerUnitInEuroOk
+
+`func (o *ExecutionUsageCost) GetCachedInputCostPerUnitInEuroOk() (*float64, bool)`
+
+GetCachedInputCostPerUnitInEuroOk returns a tuple with the CachedInputCostPerUnitInEuro field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCachedInputCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) SetCachedInputCostPerUnitInEuro(v float64)`
+
+SetCachedInputCostPerUnitInEuro sets CachedInputCostPerUnitInEuro field to given value.
+
+### HasCachedInputCostPerUnitInEuro
+
+`func (o *ExecutionUsageCost) HasCachedInputCostPerUnitInEuro() bool`
+
+HasCachedInputCostPerUnitInEuro returns a boolean if a field has been set.
 
 ### GetCostPerUnitInEuro
 

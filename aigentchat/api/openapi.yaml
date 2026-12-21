@@ -10,7 +10,7 @@ info:
     url: https://www.vaudience.ai
   termsOfService: https://www.vaudience.ai/terms-of-use/
   title: vAudience AIgentChat API
-  version: 0.55.0
+  version: 0.57.0
 servers:
 - url: https://aigentchat.dev.ai.vaud.one/
 tags:
@@ -5047,29 +5047,37 @@ components:
             min: 5
             unit: tokens
           cost_item_templates:
-          - cost_per_unit_in_euro: 2.3021358869347655
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
-          - cost_per_unit_in_euro: 2.3021358869347655
+            long_context_cost_per_unit_in_euro: 3.616076749251911
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
+            long_context_cost_per_unit_in_euro: 3.616076749251911
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          long_context_threshold_tokens: 7
-          non_default_hosting_location_cost_factor: 1.2315135367772556
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          long_context_threshold_tokens: 6
+          non_default_hosting_location_cost_factor: 7.457744773683766
         - batch_cost_factor: 1.4658129805029452
           capability: ""
           constraints:
@@ -5082,29 +5090,37 @@ components:
             min: 5
             unit: tokens
           cost_item_templates:
-          - cost_per_unit_in_euro: 2.3021358869347655
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
-          - cost_per_unit_in_euro: 2.3021358869347655
+            long_context_cost_per_unit_in_euro: 3.616076749251911
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
+            long_context_cost_per_unit_in_euro: 3.616076749251911
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          long_context_threshold_tokens: 7
-          non_default_hosting_location_cost_factor: 1.2315135367772556
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          long_context_threshold_tokens: 6
+          non_default_hosting_location_cost_factor: 7.457744773683766
         i18n:
           key:
             description: description
@@ -5114,11 +5130,11 @@ components:
         is_public: true
         model_id: model_id
         model_knowledge_cutoff: 1
-        model_release_date: 1
+        model_release_date: 4
         model_stats:
           cost: 2
-          intelligence: 2
-          speed: 0
+          intelligence: 3
+          speed: 3
         name: name
         owner_id: owner_id
         owner_organization_id: owner_organization_id
@@ -5128,7 +5144,7 @@ components:
         - null
         - null
         service_id: service_id
-        updated_at: 4
+        updated_at: 6
         updated_by: updated_by
       properties:
         accepted_file_mimetypes:
@@ -5377,29 +5393,37 @@ components:
           min: 5
           unit: tokens
         cost_item_templates:
-        - cost_per_unit_in_euro: 2.3021358869347655
+        - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+          cached_input_cost_per_unit_in_euro: 7.061401241503109
+          cost_per_unit_in_euro: 9.301444243932576
           cost_unit: input-tokens-per-million
           description: description
-          long_context_cost_per_unit_in_euro: 7.061401241503109
-        - cost_per_unit_in_euro: 2.3021358869347655
+          long_context_cost_per_unit_in_euro: 3.616076749251911
+        - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+          cached_input_cost_per_unit_in_euro: 7.061401241503109
+          cost_per_unit_in_euro: 9.301444243932576
           cost_unit: input-tokens-per-million
           description: description
-          long_context_cost_per_unit_in_euro: 7.061401241503109
+          long_context_cost_per_unit_in_euro: 3.616076749251911
         cost_items:
-        - cost_per_unit_in_euro: 9.301444243932576
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
-        - cost_per_unit_in_euro: 9.301444243932576
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
-        long_context_threshold_tokens: 7
-        non_default_hosting_location_cost_factor: 1.2315135367772556
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
+        long_context_threshold_tokens: 6
+        non_default_hosting_location_cost_factor: 7.457744773683766
       properties:
         batch_cost_factor:
           format: double
@@ -5572,29 +5596,37 @@ components:
               min: 5
               unit: tokens
             cost_item_templates:
-            - cost_per_unit_in_euro: 2.3021358869347655
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
-            - cost_per_unit_in_euro: 2.3021358869347655
+              long_context_cost_per_unit_in_euro: 3.616076749251911
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
+              long_context_cost_per_unit_in_euro: 3.616076749251911
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            long_context_threshold_tokens: 7
-            non_default_hosting_location_cost_factor: 1.2315135367772556
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            long_context_threshold_tokens: 6
+            non_default_hosting_location_cost_factor: 7.457744773683766
           - batch_cost_factor: 1.4658129805029452
             capability: ""
             constraints:
@@ -5607,29 +5639,37 @@ components:
               min: 5
               unit: tokens
             cost_item_templates:
-            - cost_per_unit_in_euro: 2.3021358869347655
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
-            - cost_per_unit_in_euro: 2.3021358869347655
+              long_context_cost_per_unit_in_euro: 3.616076749251911
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
+              long_context_cost_per_unit_in_euro: 3.616076749251911
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            long_context_threshold_tokens: 7
-            non_default_hosting_location_cost_factor: 1.2315135367772556
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            long_context_threshold_tokens: 6
+            non_default_hosting_location_cost_factor: 7.457744773683766
           i18n:
             key:
               description: description
@@ -5639,11 +5679,11 @@ components:
           is_public: true
           model_id: model_id
           model_knowledge_cutoff: 1
-          model_release_date: 1
+          model_release_date: 4
           model_stats:
             cost: 2
-            intelligence: 2
-            speed: 0
+            intelligence: 3
+            speed: 3
           name: name
           owner_id: owner_id
           owner_organization_id: owner_organization_id
@@ -5653,7 +5693,7 @@ components:
           - null
           - null
           service_id: service_id
-          updated_at: 4
+          updated_at: 6
           updated_by: updated_by
         - accepted_file_mimetypes:
           - accepted_file_mimetypes
@@ -5683,29 +5723,37 @@ components:
               min: 5
               unit: tokens
             cost_item_templates:
-            - cost_per_unit_in_euro: 2.3021358869347655
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
-            - cost_per_unit_in_euro: 2.3021358869347655
+              long_context_cost_per_unit_in_euro: 3.616076749251911
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
+              long_context_cost_per_unit_in_euro: 3.616076749251911
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            long_context_threshold_tokens: 7
-            non_default_hosting_location_cost_factor: 1.2315135367772556
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            long_context_threshold_tokens: 6
+            non_default_hosting_location_cost_factor: 7.457744773683766
           - batch_cost_factor: 1.4658129805029452
             capability: ""
             constraints:
@@ -5718,29 +5766,37 @@ components:
               min: 5
               unit: tokens
             cost_item_templates:
-            - cost_per_unit_in_euro: 2.3021358869347655
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
-            - cost_per_unit_in_euro: 2.3021358869347655
+              long_context_cost_per_unit_in_euro: 3.616076749251911
+            - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+              cached_input_cost_per_unit_in_euro: 7.061401241503109
+              cost_per_unit_in_euro: 9.301444243932576
               cost_unit: input-tokens-per-million
               description: description
-              long_context_cost_per_unit_in_euro: 7.061401241503109
+              long_context_cost_per_unit_in_euro: 3.616076749251911
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            long_context_threshold_tokens: 7
-            non_default_hosting_location_cost_factor: 1.2315135367772556
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            long_context_threshold_tokens: 6
+            non_default_hosting_location_cost_factor: 7.457744773683766
           i18n:
             key:
               description: description
@@ -5750,11 +5806,11 @@ components:
           is_public: true
           model_id: model_id
           model_knowledge_cutoff: 1
-          model_release_date: 1
+          model_release_date: 4
           model_stats:
             cost: 2
-            intelligence: 2
-            speed: 0
+            intelligence: 3
+            speed: 3
           name: name
           owner_id: owner_id
           owner_organization_id: owner_organization_id
@@ -5764,7 +5820,7 @@ components:
           - null
           - null
           service_id: service_id
-          updated_at: 4
+          updated_at: 6
           updated_by: updated_by
         service:
           ai_service_id: ai_service_id
@@ -5837,8 +5893,8 @@ components:
     AIModelStats:
       example:
         cost: 2
-        intelligence: 2
-        speed: 0
+        intelligence: 3
+        speed: 3
       properties:
         cost:
           maximum: 4
@@ -5877,29 +5933,37 @@ components:
             min: 5
             unit: tokens
           cost_item_templates:
-          - cost_per_unit_in_euro: 2.3021358869347655
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
-          - cost_per_unit_in_euro: 2.3021358869347655
+            long_context_cost_per_unit_in_euro: 3.616076749251911
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
+            long_context_cost_per_unit_in_euro: 3.616076749251911
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          long_context_threshold_tokens: 7
-          non_default_hosting_location_cost_factor: 1.2315135367772556
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          long_context_threshold_tokens: 6
+          non_default_hosting_location_cost_factor: 7.457744773683766
         - batch_cost_factor: 1.4658129805029452
           capability: ""
           constraints:
@@ -5912,29 +5976,37 @@ components:
             min: 5
             unit: tokens
           cost_item_templates:
-          - cost_per_unit_in_euro: 2.3021358869347655
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
-          - cost_per_unit_in_euro: 2.3021358869347655
+            long_context_cost_per_unit_in_euro: 3.616076749251911
+          - cache_write_cost_per_unit_in_euro: 2.3021358869347655
+            cached_input_cost_per_unit_in_euro: 7.061401241503109
+            cost_per_unit_in_euro: 9.301444243932576
             cost_unit: input-tokens-per-million
             description: description
-            long_context_cost_per_unit_in_euro: 7.061401241503109
+            long_context_cost_per_unit_in_euro: 3.616076749251911
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          long_context_threshold_tokens: 7
-          non_default_hosting_location_cost_factor: 1.2315135367772556
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          long_context_threshold_tokens: 6
+          non_default_hosting_location_cost_factor: 7.457744773683766
         i18n:
           key:
             description: description
@@ -5946,8 +6018,8 @@ components:
         model_release_date: 6
         model_stats:
           cost: 2
-          intelligence: 2
-          speed: 0
+          intelligence: 3
+          speed: 3
         name: name
         parameter_definitions: "{}"
         parameters: "{}"
@@ -6406,32 +6478,40 @@ components:
         feature_usage:
         - capability: ""
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
         - capability: ""
           cost_items:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
         finish_reason: ""
         id: id
         meta_data: "{}"
@@ -6565,8 +6645,8 @@ components:
             UsedCredits is the execution log's recorded billing amount for this turn (1 credit == 1 EUR): its
             FinalCostInEuro, including multipliers and the minimal-cost floor. The log is recorded even when the
             budget debit itself fails, so this is what the turn was billed, not proof that the debit succeeded.
-            Set only on the assistant message once tracked (success and cancel); 0 on the user message and on
-            error paths.
+            Set only on the assistant message once tracked (success, cancel, and a filtered turn whose provider
+            reported usage); 0 on the user message and on other error paths.
           format: double
           type: number
       required:
@@ -7112,32 +7192,40 @@ components:
           feature_usage:
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           finish_reason: ""
           id: id
           meta_data: "{}"
@@ -7304,32 +7392,40 @@ components:
           feature_usage:
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           finish_reason: ""
           id: id
           meta_data: "{}"
@@ -10189,32 +10285,40 @@ components:
           feature_usage:
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           finish_reason: ""
           id: id
           meta_data: "{}"
@@ -10381,32 +10485,40 @@ components:
           feature_usage:
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           - capability: ""
             cost_items:
-            - cost_per_unit_in_euro: 9.301444243932576
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
-            - cost_per_unit_in_euro: 9.301444243932576
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
+            - cache_write_cost_per_unit_in_euro: 2.027123023002322
+              cached_input_cost_per_unit_in_euro: 4.145608029883936
+              cost_per_unit_in_euro: 7.386281948385884
               cost_unit: null
               description: description
-              long_context_cost_per_unit_in_euro: 3.616076749251911
-              resulting_cost_in_euro: 2.027123023002322
-              used_units: 4.145608029883936
+              long_context_cost_per_unit_in_euro: 1.2315135367772556
+              resulting_cost_in_euro: 1.0246457001441578
+              used_units: 1.4894159098541704
           finish_reason: ""
           id: id
           meta_data: "{}"
@@ -10556,11 +10668,23 @@ components:
       type: object
     ExecutionCostTemplate:
       example:
-        cost_per_unit_in_euro: 2.3021358869347655
+        cache_write_cost_per_unit_in_euro: 2.3021358869347655
+        cached_input_cost_per_unit_in_euro: 7.061401241503109
+        cost_per_unit_in_euro: 9.301444243932576
         cost_unit: input-tokens-per-million
         description: description
-        long_context_cost_per_unit_in_euro: 7.061401241503109
+        long_context_cost_per_unit_in_euro: 3.616076749251911
       properties:
+        cache_write_cost_per_unit_in_euro:
+          format: double
+          type: number
+        cached_input_cost_per_unit_in_euro:
+          description: |-
+            CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million
+            templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on
+            every ExecutionUsageCost, so messages and execution logs never carry them.
+          format: double
+          type: number
         cost_per_unit_in_euro:
           format: double
           type: number
@@ -10576,18 +10700,22 @@ components:
       example:
         capability: ""
         cost_items:
-        - cost_per_unit_in_euro: 9.301444243932576
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
-        - cost_per_unit_in_euro: 9.301444243932576
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
       properties:
         capability:
           $ref: "#/components/schemas/AIModelCapability"
@@ -10616,18 +10744,22 @@ components:
         request_id: request_id
         type: type
         usage:
-        - cost_per_unit_in_euro: 9.301444243932576
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
-        - cost_per_unit_in_euro: 9.301444243932576
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
+        - cache_write_cost_per_unit_in_euro: 2.027123023002322
+          cached_input_cost_per_unit_in_euro: 4.145608029883936
+          cost_per_unit_in_euro: 7.386281948385884
           cost_unit: null
           description: description
-          long_context_cost_per_unit_in_euro: 3.616076749251911
-          resulting_cost_in_euro: 2.027123023002322
-          used_units: 4.145608029883936
+          long_context_cost_per_unit_in_euro: 1.2315135367772556
+          resulting_cost_in_euro: 1.0246457001441578
+          used_units: 1.4894159098541704
       properties:
         agent_id:
           type: string
@@ -10703,18 +10835,22 @@ components:
           request_id: request_id
           type: type
           usage:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
         - agent_id: agent_id
           ai_model_id: ai_model_id
           ai_model_service_id: ai_model_service_id
@@ -10733,18 +10869,22 @@ components:
           request_id: request_id
           type: type
           usage:
-          - cost_per_unit_in_euro: 9.301444243932576
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
-          - cost_per_unit_in_euro: 9.301444243932576
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
+          - cache_write_cost_per_unit_in_euro: 2.027123023002322
+            cached_input_cost_per_unit_in_euro: 4.145608029883936
+            cost_per_unit_in_euro: 7.386281948385884
             cost_unit: null
             description: description
-            long_context_cost_per_unit_in_euro: 3.616076749251911
-            resulting_cost_in_euro: 2.027123023002322
-            used_units: 4.145608029883936
+            long_context_cost_per_unit_in_euro: 1.2315135367772556
+            resulting_cost_in_euro: 1.0246457001441578
+            used_units: 1.4894159098541704
         total_results: 1
       properties:
         results:
@@ -10757,13 +10897,25 @@ components:
       type: object
     ExecutionUsageCost:
       example:
-        cost_per_unit_in_euro: 9.301444243932576
+        cache_write_cost_per_unit_in_euro: 2.027123023002322
+        cached_input_cost_per_unit_in_euro: 4.145608029883936
+        cost_per_unit_in_euro: 7.386281948385884
         cost_unit: null
         description: description
-        long_context_cost_per_unit_in_euro: 3.616076749251911
-        resulting_cost_in_euro: 2.027123023002322
-        used_units: 4.145608029883936
+        long_context_cost_per_unit_in_euro: 1.2315135367772556
+        resulting_cost_in_euro: 1.0246457001441578
+        used_units: 1.4894159098541704
       properties:
+        cache_write_cost_per_unit_in_euro:
+          format: double
+          type: number
+        cached_input_cost_per_unit_in_euro:
+          description: |-
+            CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million
+            templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on
+            every ExecutionUsageCost, so messages and execution logs never carry them.
+          format: double
+          type: number
         cost_per_unit_in_euro:
           format: double
           type: number
