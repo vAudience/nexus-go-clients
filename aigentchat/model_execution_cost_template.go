@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.55.0
+API version: 0.57.0
 Contact: contact@vaudience.ai
 */
 
@@ -20,6 +20,9 @@ var _ MappedNullable = &ExecutionCostTemplate{}
 
 // ExecutionCostTemplate struct for ExecutionCostTemplate
 type ExecutionCostTemplate struct {
+	CacheWriteCostPerUnitInEuro *float64 `json:"cache_write_cost_per_unit_in_euro,omitempty"`
+	// CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on every ExecutionUsageCost, so messages and execution logs never carry them.
+	CachedInputCostPerUnitInEuro *float64 `json:"cached_input_cost_per_unit_in_euro,omitempty"`
 	CostPerUnitInEuro *float64 `json:"cost_per_unit_in_euro,omitempty"`
 	CostUnit *AIModelCostUnit `json:"cost_unit,omitempty"`
 	Description *string `json:"description,omitempty"`
@@ -44,6 +47,70 @@ func NewExecutionCostTemplate() *ExecutionCostTemplate {
 func NewExecutionCostTemplateWithDefaults() *ExecutionCostTemplate {
 	this := ExecutionCostTemplate{}
 	return &this
+}
+
+// GetCacheWriteCostPerUnitInEuro returns the CacheWriteCostPerUnitInEuro field value if set, zero value otherwise.
+func (o *ExecutionCostTemplate) GetCacheWriteCostPerUnitInEuro() float64 {
+	if o == nil || IsNil(o.CacheWriteCostPerUnitInEuro) {
+		var ret float64
+		return ret
+	}
+	return *o.CacheWriteCostPerUnitInEuro
+}
+
+// GetCacheWriteCostPerUnitInEuroOk returns a tuple with the CacheWriteCostPerUnitInEuro field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExecutionCostTemplate) GetCacheWriteCostPerUnitInEuroOk() (*float64, bool) {
+	if o == nil || IsNil(o.CacheWriteCostPerUnitInEuro) {
+		return nil, false
+	}
+	return o.CacheWriteCostPerUnitInEuro, true
+}
+
+// HasCacheWriteCostPerUnitInEuro returns a boolean if a field has been set.
+func (o *ExecutionCostTemplate) HasCacheWriteCostPerUnitInEuro() bool {
+	if o != nil && !IsNil(o.CacheWriteCostPerUnitInEuro) {
+		return true
+	}
+
+	return false
+}
+
+// SetCacheWriteCostPerUnitInEuro gets a reference to the given float64 and assigns it to the CacheWriteCostPerUnitInEuro field.
+func (o *ExecutionCostTemplate) SetCacheWriteCostPerUnitInEuro(v float64) {
+	o.CacheWriteCostPerUnitInEuro = &v
+}
+
+// GetCachedInputCostPerUnitInEuro returns the CachedInputCostPerUnitInEuro field value if set, zero value otherwise.
+func (o *ExecutionCostTemplate) GetCachedInputCostPerUnitInEuro() float64 {
+	if o == nil || IsNil(o.CachedInputCostPerUnitInEuro) {
+		var ret float64
+		return ret
+	}
+	return *o.CachedInputCostPerUnitInEuro
+}
+
+// GetCachedInputCostPerUnitInEuroOk returns a tuple with the CachedInputCostPerUnitInEuro field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExecutionCostTemplate) GetCachedInputCostPerUnitInEuroOk() (*float64, bool) {
+	if o == nil || IsNil(o.CachedInputCostPerUnitInEuro) {
+		return nil, false
+	}
+	return o.CachedInputCostPerUnitInEuro, true
+}
+
+// HasCachedInputCostPerUnitInEuro returns a boolean if a field has been set.
+func (o *ExecutionCostTemplate) HasCachedInputCostPerUnitInEuro() bool {
+	if o != nil && !IsNil(o.CachedInputCostPerUnitInEuro) {
+		return true
+	}
+
+	return false
+}
+
+// SetCachedInputCostPerUnitInEuro gets a reference to the given float64 and assigns it to the CachedInputCostPerUnitInEuro field.
+func (o *ExecutionCostTemplate) SetCachedInputCostPerUnitInEuro(v float64) {
+	o.CachedInputCostPerUnitInEuro = &v
 }
 
 // GetCostPerUnitInEuro returns the CostPerUnitInEuro field value if set, zero value otherwise.
@@ -184,6 +251,12 @@ func (o ExecutionCostTemplate) MarshalJSON() ([]byte, error) {
 
 func (o ExecutionCostTemplate) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CacheWriteCostPerUnitInEuro) {
+		toSerialize["cache_write_cost_per_unit_in_euro"] = o.CacheWriteCostPerUnitInEuro
+	}
+	if !IsNil(o.CachedInputCostPerUnitInEuro) {
+		toSerialize["cached_input_cost_per_unit_in_euro"] = o.CachedInputCostPerUnitInEuro
+	}
 	if !IsNil(o.CostPerUnitInEuro) {
 		toSerialize["cost_per_unit_in_euro"] = o.CostPerUnitInEuro
 	}
@@ -218,6 +291,8 @@ func (o *ExecutionCostTemplate) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cache_write_cost_per_unit_in_euro")
+		delete(additionalProperties, "cached_input_cost_per_unit_in_euro")
 		delete(additionalProperties, "cost_per_unit_in_euro")
 		delete(additionalProperties, "cost_unit")
 		delete(additionalProperties, "description")

@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.55.0
+API version: 0.57.0
 Contact: contact@vaudience.ai
 */
 
@@ -54,7 +54,7 @@ type AIgencyMessage struct {
 	TokenDirection TokenDirection `json:"token_direction"`
 	Type AIgencyMessageType `json:"type"`
 	UpdatedAt int64 `json:"updated_at"`
-	// UsedCredits is the execution log's recorded billing amount for this turn (1 credit == 1 EUR): its FinalCostInEuro, including multipliers and the minimal-cost floor. The log is recorded even when the budget debit itself fails, so this is what the turn was billed, not proof that the debit succeeded. Set only on the assistant message once tracked (success and cancel); 0 on the user message and on error paths.
+	// UsedCredits is the execution log's recorded billing amount for this turn (1 credit == 1 EUR): its FinalCostInEuro, including multipliers and the minimal-cost floor. The log is recorded even when the budget debit itself fails, so this is what the turn was billed, not proof that the debit succeeded. Set only on the assistant message once tracked (success, cancel, and a filtered turn whose provider reported usage); 0 on the user message and on other error paths.
 	UsedCredits *float64 `json:"used_credits,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
