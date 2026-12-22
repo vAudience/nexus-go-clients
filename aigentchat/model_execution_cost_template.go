@@ -3,7 +3,7 @@ vAudience AIgentChat API
 
 chat and api server for AIgents
 
-API version: 0.57.0
+API version: 0.57.1
 Contact: contact@vaudience.ai
 */
 
@@ -20,8 +20,9 @@ var _ MappedNullable = &ExecutionCostTemplate{}
 
 // ExecutionCostTemplate struct for ExecutionCostTemplate
 type ExecutionCostTemplate struct {
+	// Euro per unit for cache-write input tokens, on input-tokens-per-million templates only. When unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on cost items, whose cost_per_unit_in_euro holds the rate billed.
 	CacheWriteCostPerUnitInEuro *float64 `json:"cache_write_cost_per_unit_in_euro,omitempty"`
-	// CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on every ExecutionUsageCost, so messages and execution logs never carry them.
+	// Euro per unit for cached input tokens, on input-tokens-per-million templates only. When unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on cost items, whose cost_per_unit_in_euro holds the rate billed.
 	CachedInputCostPerUnitInEuro *float64 `json:"cached_input_cost_per_unit_in_euro,omitempty"`
 	CostPerUnitInEuro *float64 `json:"cost_per_unit_in_euro,omitempty"`
 	CostUnit *AIModelCostUnit `json:"cost_unit,omitempty"`

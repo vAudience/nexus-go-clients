@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CacheWriteCostPerUnitInEuro** | Pointer to **float64** |  | [optional] 
-**CachedInputCostPerUnitInEuro** | Pointer to **float64** | CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on every ExecutionUsageCost, so messages and execution logs never carry them. | [optional] 
+**CacheWriteCostPerUnitInEuro** | Pointer to **float64** | Euro per unit for cache-write input tokens, on input-tokens-per-million templates only. When unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on cost items, whose cost_per_unit_in_euro holds the rate billed. | [optional] 
+**CachedInputCostPerUnitInEuro** | Pointer to **float64** | Euro per unit for cached input tokens, on input-tokens-per-million templates only. When unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on cost items, whose cost_per_unit_in_euro holds the rate billed. | [optional] 
 **CostPerUnitInEuro** | Pointer to **float64** |  | [optional] 
 **CostUnit** | Pointer to [**AIModelCostUnit**](AIModelCostUnit.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
