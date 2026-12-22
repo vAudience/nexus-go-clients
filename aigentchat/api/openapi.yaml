@@ -10,7 +10,7 @@ info:
     url: https://www.vaudience.ai
   termsOfService: https://www.vaudience.ai/terms-of-use/
   title: vAudience AIgentChat API
-  version: 0.57.0
+  version: 0.57.1
 servers:
 - url: https://aigentchat.dev.ai.vaud.one/
 tags:
@@ -10676,13 +10676,17 @@ components:
         long_context_cost_per_unit_in_euro: 3.616076749251911
       properties:
         cache_write_cost_per_unit_in_euro:
+          description: |-
+            Euro per unit for cache-write input tokens, on input-tokens-per-million templates only. When
+            unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always
+            empty on cost items, whose cost_per_unit_in_euro holds the rate billed.
           format: double
           type: number
         cached_input_cost_per_unit_in_euro:
           description: |-
-            CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million
-            templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on
-            every ExecutionUsageCost, so messages and execution logs never carry them.
+            Euro per unit for cached input tokens, on input-tokens-per-million templates only. When unset,
+            those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on
+            cost items, whose cost_per_unit_in_euro holds the rate billed.
           format: double
           type: number
         cost_per_unit_in_euro:
@@ -10907,13 +10911,17 @@ components:
         used_units: 1.4894159098541704
       properties:
         cache_write_cost_per_unit_in_euro:
+          description: |-
+            Euro per unit for cache-write input tokens, on input-tokens-per-million templates only. When
+            unset, those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always
+            empty on cost items, whose cost_per_unit_in_euro holds the rate billed.
           format: double
           type: number
         cached_input_cost_per_unit_in_euro:
           description: |-
-            CachedInputCostPerUnitInEuro and CacheWriteCostPerUnitInEuro apply to input-tokens-per-million
-            templates only. Unset, cached and written tokens bill at CostPerUnitInEuro. They are cleared on
-            every ExecutionUsageCost, so messages and execution logs never carry them.
+            Euro per unit for cached input tokens, on input-tokens-per-million templates only. When unset,
+            those tokens bill at cost_per_unit_in_euro. Set on cost item templates only and always empty on
+            cost items, whose cost_per_unit_in_euro holds the rate billed.
           format: double
           type: number
         cost_per_unit_in_euro:
